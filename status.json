@@ -1,0 +1,13 @@
+{
+  "updatedAt": "2026-12-02T12:00:00.000Z",
+  "games": [
+    { "slug": "fortnite", "name": "Fortnite", "emoji": "🛠️", "state": "undetected" },
+    { "slug": "valorant", "name": "Valorant", "emoji": "🎯", "state": "operational" },
+    { "slug": "apex", "name": "Apex Legends", "emoji": "🔺", "state": "operational" },
+    { "slug": "rust", "name": "Rust", "emoji": "⚙️", "state": "maintenance" },
+    { "slug": "dayz", "name": "DayZ", "emoji": "🧟", "state": "operational" },
+    { "slug": "wardogs", "name": "WARDOGS", "emoji": "🐺", "state": "undetected" },
+    { "slug": "bf6", "name": "Battlefield 6", "emoji": "💥", "state": "operational" },
+    { "slug": "wt", "name": "War Thunder", "emoji": "✈️", "state": "maintenance" }
+  ]
+}
