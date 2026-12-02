@@ -78,8 +78,7 @@ function renderPanel(status) {
   const container = new ContainerBuilder().setAccentColor(0x7dd3fc);
 
   const header = new SectionBuilder().addTextDisplayComponents(
-    new TextDisplayBuilder().setContent('## ⚡ STORM — Statut des jeux'),
-    new TextDisplayBuilder().setContent('Suivi du loader et des détections en temps réel.'),
+    new TextDisplayBuilder().setContent('## ⚡ STORM — Status'),
   );
   if (PANEL_IMAGE) header.setThumbnailAccessory(new ThumbnailBuilder().setURL(PANEL_IMAGE));
   container.addSectionComponents(header);
@@ -98,7 +97,7 @@ function renderPanel(status) {
 
   const ts = Math.floor(new Date(status.updatedAt).getTime() / 1000);
   container.addTextDisplayComponents(
-    new TextDisplayBuilder().setContent(`-# Mise à jour : <t:${ts}:R> · \`${PREFIX}set <jeu> <état>\``),
+    new TextDisplayBuilder().setContent(`-# Mise à jour : <t:${ts}:R>`),
   );
 
   return container;
