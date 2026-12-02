@@ -27,9 +27,9 @@ const STATUS_FILE = path.join(DATA_DIR, 'status.json');
 const PANEL_FILE = path.join(DATA_DIR, 'panel.json');
 
 const STATES = {
-  operational: { label: 'Opérationnel', icon: '🟢', aliases: ['ok', 'op', 'operationnel', 'up'] },
-  maintenance: { label: 'Maintenance', icon: '🟡', aliases: ['maint', 'maintenance', 'down'] },
-  undetected: { label: 'Indétectable', icon: '🔵', aliases: ['ud', 'indetectable', 'undetected'] },
+  undetected: { label: 'Undetected', icon: '🟢', aliases: ['ud', 'undetected', 'ok', 'op', 'up'] },
+  maintenance: { label: 'Maintenance', icon: '🟡', aliases: ['maint', 'maintenance'] },
+  detected: { label: 'Detected', icon: '🔴', aliases: ['det', 'detected', 'down'] },
 };
 
 function resolveState(input) {
@@ -87,8 +87,8 @@ function renderPanel(status) {
   container.addSeparatorComponents(new SeparatorBuilder().setDivider(true).setSpacing(SeparatorSpacingSize.Small));
 
   const lines = status.games.map((g) => {
-    const s = STATES[g.state] ?? STATES.operational;
-    return `${s.icon} ${g.emoji} **${g.name}** — ${s.label}`;
+    const s = STATES[g.state] ?? STATES.undetected;
+    return `${s.icon} **${g.name}** — ${s.label}`;
   });
   container.addTextDisplayComponents(
     new TextDisplayBuilder().setContent(lines.join('\n') || 'Aucun jeu configuré.'),
@@ -163,7 +163,7 @@ client.on('messageCreate', async (m) => {
   if (cmd === 'all') {
     if (!isStaff) return m.react('🔒');
     const state = resolveState(args[0]);
-    if (!state) return m.reply(`État inconnu. Usage : \`${PREFIX}all <operational|maintenance|undetected>\``);
+    if (!state) return m.reply(`État inconnu. Usage : \`${PREFIX}all <undetected|maintenance|detected>\``);
     status.games.forEach((g) => { g.state = state; });
     await saveStatus(status);
     await refreshPanel();
@@ -176,7 +176,7 @@ client.on('messageCreate', async (m) => {
     const g = status.games.find((x) => x.slug === String(slug || '').toLowerCase());
     const state = resolveState(rawState);
     if (!g) return m.reply(`Jeu inconnu. Voir \`${PREFIX}list\`.`);
-    if (!state) return m.reply(`État invalide. Usage : \`${PREFIX}set ${g.slug} <operational|maintenance|undetected>\``);
+    if (!state) return m.reply(`État invalide. Usage : \`${PREFIX}set ${g.slug} <undetected|maintenance|detected>\``);
     g.state = state;
     await saveStatus(status);
     await refreshPanel();
